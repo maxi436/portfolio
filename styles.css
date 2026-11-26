@@ -11,6 +11,14 @@
 
 @font-face {
     font-family: "JetBrains Mono";
+    src: url("fonts/JetBrainsMono-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
     src: url("fonts/JetBrainsMono-Bold.woff2") format("woff2");
     font-weight: 700;
     font-style: normal;
@@ -18,7 +26,7 @@
 }
 
 /* ==========================================================================
-   1. Variablen
+   1. Variablen (Unveränderte Palette, geschärfte Rollen)
    ========================================================================== */
 :root {
     --bg:             #05090D;
@@ -35,7 +43,7 @@
 }
 
 /* ==========================================================================
-   2. Basis
+   2. Basis & Typografie-Feinschliff
    ========================================================================== */
 * {
     box-sizing: border-box;
@@ -51,6 +59,10 @@ html, body {
     color: var(--text);
     font-family: var(--font);
     font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
 main {
@@ -63,41 +75,48 @@ button {
 }
 
 a {
-    color: var(--muted);
-    text-decoration: none;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--border-light);
+    text-underline-offset: 4px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
     cursor: pointer;
 }
 
 section a:hover,
 footer button:hover {
-    text-decoration: underline;
+    color: var(--text);
+    text-decoration-color: var(--muted);
 }
 
 /* ==========================================================================
-   3. Typografie
+   3. Typografie-Hierarchie
    ========================================================================== */
 h1 {
     text-align: center;
     color: var(--text);
-    font-size: 2.2rem;
-    line-height: 1.25;
-    margin: 0 0 0.5rem;
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.6rem;
 }
 
 p {
     color: var(--text);
-    font-size: 0.95rem;
-    line-height: 1.55;
+    font-size: 0.94rem;
+    line-height: 1.65;
     text-align: left;
-    margin: 0 0 0.85rem;
+    margin: 0 0 0.9rem;
 }
 
 .intro {
     text-align: center;
     color: var(--muted);
-    font-size: 1rem;
+    font-size: 0.98rem;
+    line-height: 1.6;
     max-width: 40rem;
-    margin: 0 auto 2rem;
+    margin: 0 auto 2.2rem;
     padding: 0 0.8rem;
 }
 
@@ -113,31 +132,44 @@ nav {
     flex-direction: row;
     align-items: center;
     width: 100%;
-    padding: 0.45rem 0.6rem;
+    padding: 0.28rem 0.6rem;
     background-color: var(--bg);
     border-bottom: solid 2px var(--border);
 }
 
-/* Einheitliche Höhe mit .card-links a */
 nav button {
-    margin: 0 0.25rem;
-    padding: 0.4em 0.9em;
-    background: var(--bg);
-    border: solid 2px transparent;
+    margin: 0 0.2rem;
+    padding: 0.28em 0.75em;
+    background: transparent;
+    border: solid 2px var(--border);
     border-radius: 5px;
-    color: var(--text);
-    font-size: 0.9rem;
-    line-height: 1.2;
-    transition: border-color 0.2s ease;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.15;
+    outline: 0px solid transparent;
+    outline-offset: -3px;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, outline-width 0.15s ease, outline-color 0.15s ease;
 }
 
 nav button:hover {
-    border-color: var(--border);
+    color: var(--text);
+    border-color: var(--muted);
+    outline: 3px solid var(--muted);
+    outline-offset: -3px;
 }
 
 nav button.selected {
     background-color: var(--surface);
-    border: solid 2px var(--border);
+    border-color: var(--border-light);
+    color: var(--text);
+    font-weight: 700;
+}
+
+nav button.selected:hover {
+    border-color: var(--muted);
+    outline: 3px solid var(--muted);
+    outline-offset: -3px;
 }
 
 /* GitHub-Link rechts in der Navigation */
@@ -145,25 +177,29 @@ nav button.selected {
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.4em 0.7em;
+    gap: 0.4rem;
+    padding: 0.25em 0.6em;
     color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.2;
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.15;
+    text-decoration: none;
 }
 
 .right:hover {
+    color: var(--text);
     text-decoration: underline;
+    text-decoration-color: var(--muted);
 }
 
 .right svg {
-    width: 1.3rem;
-    height: 1.3rem;
+    width: 1.1rem;
+    height: 1.1rem;
     flex-shrink: 0;
 }
 
 section {
-    padding: 5rem 0.8rem 2rem;
+    padding: 4.5rem 0.8rem 2.5rem;
 }
 
 footer {
@@ -171,10 +207,11 @@ footer {
     justify-content: center;
     align-items: center;
     gap: 0.6rem;
-    padding: 1.2rem 0.8rem;
+    padding: 1.4rem 0.8rem;
     background-color: var(--bg);
     color: var(--footer-text);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
 }
 
 footer button {
@@ -182,7 +219,13 @@ footer button {
     border: none;
     padding: 0;
     color: var(--footer-text);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
+    transition: color 0.2s ease;
+}
+
+footer button:hover {
+    color: var(--text);
+    text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -191,7 +234,7 @@ footer button {
 .skills {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-    gap: 0.6rem;
+    gap: 0.75rem;
     max-width: 52rem;
     margin: 0 auto;
     padding: 0;
@@ -203,38 +246,48 @@ footer button {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
-    padding: 1.1rem 0.8rem;
+    gap: 0.45rem;
+    padding: 1.15rem 0.8rem;
     background-color: var(--surface);
     border: solid 2px var(--border);
     border-radius: 10px;
     text-align: center;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    outline: 0px solid transparent;
+    outline-offset: -3px;
+    transition: border-color 0.15s ease, outline-width 0.15s ease, outline-color 0.15s ease;
 }
 
 .skill-item:hover {
     border-color: var(--muted);
-    transform: translateY(-2px);
+    outline: 3px solid var(--muted);
+    outline-offset: -3px;
 }
 
-.skill-item img,
-.skill-item svg {
-    width: 3.4rem;
-    height: 3.4rem;
+.skill-item img {
+    width: 3rem;
+    height: 3rem;
     object-fit: contain;
     margin-bottom: 0.25rem;
-    filter: drop-shadow(0 0 1px rgba(241, 245, 249, 0.35));
+    filter: grayscale(100%) brightness(1.3) contrast(1.1);
+    transition: filter 0.2s ease;
+}
+
+.skill-item:hover img {
+    filter: grayscale(100%) brightness(1.6) contrast(1.1);
 }
 
 .skill-item strong {
     margin: 0;
     font-size: 0.95rem;
+    font-weight: 700;
     color: var(--text);
+    letter-spacing: -0.01em;
 }
 
 .skill-item span {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--muted);
+    line-height: 1.4;
 }
 
 /* ==========================================================================
@@ -243,7 +296,7 @@ footer button {
 .projects {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
-    gap: 0.6rem;
+    gap: 0.85rem;
     max-width: 52rem;
     margin: 0 auto;
 }
@@ -252,17 +305,20 @@ footer button {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 1rem;
+    padding: 1.15rem;
     background-color: var(--surface);
     border: solid 2px var(--border);
     border-radius: 10px;
     text-align: left;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    outline: 0px solid transparent;
+    outline-offset: -3px;
+    transition: border-color 0.15s ease, outline-width 0.15s ease, outline-color 0.15s ease;
 }
 
 .card:hover {
     border-color: var(--muted);
-    transform: translateY(-2px);
+    outline: 3px solid var(--muted);
+    outline-offset: -3px;
 }
 
 .card.flipped {
@@ -274,38 +330,41 @@ footer button {
     justify-content: space-between;
     align-items: baseline;
     gap: 0.5rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.6rem;
 }
 
 .card-header strong {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
+    font-weight: 700;
     color: var(--text);
+    letter-spacing: -0.02em;
 }
 
 .card-header .meta {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--muted);
+    white-space: nowrap;
 }
 
 .card p {
     color: var(--text);
-    font-size: 0.88rem;
-    line-height: 1.5;
-    margin: 0 0 1rem;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    margin: 0 0 1.1rem;
 }
 
 .card-bottom {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.85rem;
 }
 
 .tech {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--muted);
+    letter-spacing: 0.02em;
 }
 
-/* Einheitliche Höhe mit nav button */
 .card-links {
     display: flex;
     gap: 0.5rem;
@@ -314,19 +373,24 @@ footer button {
 .card-links a {
     flex: 1;
     text-align: center;
-    padding: 0.4em 0.9em;
+    padding: 0.45em 0.9em;
     background-color: var(--border);
     border: solid 2px var(--border-light);
     border-radius: 5px;
     color: var(--text);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 500;
     line-height: 1.2;
     text-decoration: none;
-    transition: border-color 0.2s ease;
+    outline: 0px solid transparent;
+    outline-offset: -3px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, outline-width 0.15s ease, outline-color 0.15s ease;
 }
 
 .card-links a:hover {
     border-color: var(--muted);
+    outline: 3px solid var(--muted);
+    outline-offset: -3px;
     text-decoration: none;
 }
 
@@ -336,7 +400,7 @@ footer button {
 .box {
     max-width: 52rem;
     margin: 0 auto;
-    padding: 1.1rem 1.25rem;
+    padding: 1.25rem 1.4rem;
     background-color: var(--surface);
     border: solid 2px var(--border);
     border-radius: 10px;
@@ -345,12 +409,13 @@ footer button {
 .box hr {
     border: none;
     border-top: solid 2px var(--border);
-    margin: 1rem 0;
+    margin: 1.1rem 0;
 }
 
 .box .muted {
     color: var(--muted);
     font-size: 0.82rem;
+    line-height: 1.5;
 }
 
 .box p:last-child {
