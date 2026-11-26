@@ -1,0 +1,279 @@
+/* ==========================================================================
+   1. Variablen
+   ========================================================================== */
+:root {
+    --bg:           #05090D;
+    --surface:      #1E1E24;
+    --border:       #2E2E34;
+    --text:         #F1F5F9;
+    --muted:        #94A3B8;
+    --footer-text:  #A1A5A9;
+    --font: "JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+
+    background-color: var(--bg);
+    color-scheme: dark;
+}
+
+/* ==========================================================================
+   2. Basis
+   ========================================================================== */
+body,
+button {
+    font-family: var(--font);
+}
+
+body {
+    color: var(--text);
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--muted);
+    text-decoration: none;
+    margin: 0;
+    cursor: pointer;
+}
+section a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   3. Typografie
+   ========================================================================== */
+h1 {
+    text-align: center;
+    color: var(--text);
+    font-size: 2em;
+    line-height: 2em;
+    margin: 0 0 0.5em;
+}
+
+h2 {
+    text-align: center;
+    color: var(--text);
+    font-size: 1.6em;
+    line-height: 1.6em;
+    margin: 0;
+}
+
+p {
+    color: var(--text);
+    font-size: 1em;
+    line-height: 1.2em;
+    text-align: left;
+    margin: 0.4em 0.4em 0.8em;
+}
+
+strong {
+    color: var(--text);
+    margin-top: 0.2em;
+    font-size: 1.2em;
+    line-height: 1.2em;
+}
+
+/* ==========================================================================
+   4. Layout: Navigation, Sections, Footer
+   ========================================================================== */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    padding: 0.3em 0.2em;
+    background-color: var(--bg);
+    border-bottom: solid 2px var(--border);
+    color: var(--text);
+    font-size: 1em;
+    text-align: center;
+}
+
+nav button,
+nav a {
+    z-index: 1;
+    margin: 0 0.2em;
+    padding: 0 1em;
+    background: var(--bg);
+    border: none;
+    color: var(--text);
+    font-size: 1em;
+}
+
+nav a {
+    padding: 0 0.1em;
+}
+
+nav button.selected {
+    background-color: var(--surface);
+    border: solid 2px var(--border);
+    border-radius: 5px;
+}
+
+nav svg {
+    width: 1em;
+    height: 1em;
+}
+
+/* GitHub-Link rechts in der Navigation */
+.right {
+    position: absolute;
+    right: 0.2em;
+    top: 0.5em;
+    z-index: 0;
+}
+.right svg {
+    height: 100%;
+}
+
+section {
+    padding: 2.2em 0.2em 0.6em;
+}
+
+footer {
+    height: 1.5em;
+    padding: 0.2em;
+    background-color: var(--bg);
+    color: var(--footer-text);
+    line-height: 1em;
+    text-align: center;
+}
+footer * {
+    background: none;
+    border: none;
+    color: var(--footer-text);
+    font-size: 1em;
+    text-align: center;
+}
+
+/* ==========================================================================
+   5. Sections: gemeinsames Flex-Layout (Skills, Projekte)
+   ========================================================================== */
+.skills,
+.projects {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    text-align: center;
+}
+
+/* ==========================================================================
+   6. Komponente: Skill-Karten (drehen sich per Hover / Fokus / Antippen)
+   ========================================================================== */
+.skills {
+    gap: 0.4em;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    position: relative;
+    display: block;
+    width: 7.6em;
+    height: 9.2em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.95rem;
+    text-align: center;
+    perspective: 1000px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.card-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.2em;
+    box-sizing: border-box;
+    padding: 0.8rem;
+    background-color: var(--surface);
+    border: solid 2px var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.card-front {
+    font-size: 0.9em;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+.card img {
+    width: 4.6em;
+    height: 4.6em;
+    margin-bottom: 0.2em;
+}
+
+.card:focus-visible {
+    outline: 2px solid var(--muted);
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+/* Maus: Hover, Tastatur: Fokus */
+@media (hover: hover) {
+    .card:hover .card-inner,
+    .card:focus-visible .card-inner {
+        transform: rotateY(180deg);
+    }
+}
+
+/* Touch: Antippen dreht die Karte (Klasse setzt script.js) */
+@media (hover: none) {
+    .card.flipped .card-inner {
+        transform: rotateY(180deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-inner {
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   7. Komponente: Projekt-Karten
+   ========================================================================== */
+.projects div {
+    box-sizing: border-box;
+    width: min(25em, calc(100% - 0.4em));
+    margin: 0.2em;
+    padding: 0.4em;
+    background-color: var(--surface);
+    border: solid 2px var(--border);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.projects div small {
+    color: var(--muted);
+    font-size: 1em;
+}

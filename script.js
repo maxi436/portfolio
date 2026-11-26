@@ -6,3 +6,7 @@ function show(section, target){
     if (target) target.classList.add('selected');
 }
 show('start', document.querySelector('.navbutton.selected'));
+
+document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('flipped'));
+});
