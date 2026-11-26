@@ -1,13 +1,33 @@
 /* ==========================================================================
+   0. Lokale Schriftart (JetBrains Mono)
+   ========================================================================== */
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/JetBrainsMono-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ==========================================================================
    1. Variablen
    ========================================================================== */
 :root {
-    --bg:           #05090D;
-    --surface:      #1E1E24;
-    --border:       #2E2E34;
-    --text:         #F1F5F9;
-    --muted:        #94A3B8;
-    --footer-text:  #A1A5A9;
+    --bg:             #05090D;
+    --surface:        #1E1E24;
+    --border:         #2E2E34;
+    --border-light:   #3E3E44;
+    --text:           #F1F5F9;
+    --muted:          #94A3B8;
+    --footer-text:    #A1A5A9;
     --font: "JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
 
     background-color: var(--bg);
@@ -17,26 +37,39 @@
 /* ==========================================================================
    2. Basis
    ========================================================================== */
-body,
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+}
+
+main {
+    flex: 1;
+}
+
 button {
     font-family: var(--font);
-}
-
-body {
-    color: var(--text);
-}
-
-button {
     cursor: pointer;
 }
 
 a {
     color: var(--muted);
     text-decoration: none;
-    margin: 0;
     cursor: pointer;
 }
-section a:hover {
+
+section a:hover,
+footer button:hover {
     text-decoration: underline;
 }
 
@@ -46,32 +79,26 @@ section a:hover {
 h1 {
     text-align: center;
     color: var(--text);
-    font-size: 2em;
-    line-height: 2em;
-    margin: 0 0 0.5em;
-}
-
-h2 {
-    text-align: center;
-    color: var(--text);
-    font-size: 1.6em;
-    line-height: 1.6em;
-    margin: 0;
+    font-size: 2.2rem;
+    line-height: 1.25;
+    margin: 0 0 0.5rem;
 }
 
 p {
     color: var(--text);
-    font-size: 1em;
-    line-height: 1.2em;
+    font-size: 0.95rem;
+    line-height: 1.55;
     text-align: left;
-    margin: 0.4em 0.4em 0.8em;
+    margin: 0 0 0.85rem;
 }
 
-strong {
-    color: var(--text);
-    margin-top: 0.2em;
-    font-size: 1.2em;
-    line-height: 1.2em;
+.intro {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 40rem;
+    margin: 0 auto 2rem;
+    padding: 0 0.8rem;
 }
 
 /* ==========================================================================
@@ -84,108 +111,104 @@ nav {
     z-index: 10;
     display: flex;
     flex-direction: row;
-    flex-wrap: nowrap;
+    align-items: center;
     width: 100%;
-    padding: 0.3em 0.2em;
+    padding: 0.45rem 0.6rem;
     background-color: var(--bg);
     border-bottom: solid 2px var(--border);
-    color: var(--text);
-    font-size: 1em;
-    text-align: center;
 }
 
-nav button,
-nav a {
-    z-index: 1;
-    margin: 0 0.2em;
-    padding: 0 1em;
+/* Einheitliche Höhe mit .card-links a */
+nav button {
+    margin: 0 0.25rem;
+    padding: 0.4em 0.9em;
     background: var(--bg);
-    border: none;
+    border: solid 2px transparent;
+    border-radius: 5px;
     color: var(--text);
-    font-size: 1em;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    transition: border-color 0.2s ease;
 }
 
-nav a {
-    padding: 0 0.1em;
+nav button:hover {
+    border-color: var(--border);
 }
 
 nav button.selected {
     background-color: var(--surface);
     border: solid 2px var(--border);
-    border-radius: 5px;
-}
-
-nav svg {
-    width: 1em;
-    height: 1em;
 }
 
 /* GitHub-Link rechts in der Navigation */
 .right {
-    position: absolute;
-    right: 0.2em;
-    top: 0.5em;
-    z-index: 0;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4em 0.7em;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.2;
 }
+
+.right:hover {
+    text-decoration: underline;
+}
+
 .right svg {
-    height: 100%;
+    width: 1.3rem;
+    height: 1.3rem;
+    flex-shrink: 0;
 }
 
 section {
-    padding: 2.2em 0.2em 0.6em;
+    padding: 5rem 0.8rem 2rem;
 }
 
 footer {
-    height: 1.5em;
-    padding: 0.2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.2rem 0.8rem;
     background-color: var(--bg);
     color: var(--footer-text);
-    line-height: 1em;
-    text-align: center;
+    font-size: 0.8rem;
 }
-footer * {
+
+footer button {
     background: none;
     border: none;
+    padding: 0;
     color: var(--footer-text);
-    font-size: 1em;
-    text-align: center;
+    font-size: 0.8rem;
 }
 
 /* ==========================================================================
-   5. Sections: gemeinsames Flex-Layout (Skills, Projekte)
-   ========================================================================== */
-.skills,
-.projects {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin: 0;
-    text-align: center;
-}
-
-/* ==========================================================================
-   6. Komponente: Skill-Grid
+   5. Komponente: Skill-Grid
    ========================================================================== */
 .skills {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15.5em, 1fr));
-    gap: 0.6em;
-    max-width: 52em;
-    margin: 1.5em auto 0;
-    padding: 0 0.4em;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.6rem;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 0;
     list-style: none;
 }
 
 .skill-item {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0.85em;
-    padding: 0.75em 0.9em;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 1.1rem 0.8rem;
     background-color: var(--surface);
     border: solid 2px var(--border);
     border-radius: 10px;
-    text-align: left;
+    text-align: center;
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -194,25 +217,142 @@ footer * {
     transform: translateY(-2px);
 }
 
-.skill-item img {
-    width: 2.6em;
-    height: 2.6em;
-    flex-shrink: 0;
+.skill-item img,
+.skill-item svg {
+    width: 3.4rem;
+    height: 3.4rem;
+    object-fit: contain;
+    margin-bottom: 0.25rem;
+    filter: drop-shadow(0 0 1px rgba(241, 245, 249, 0.35));
 }
 
-.skill-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15em;
-}
-
-.skill-info strong {
+.skill-item strong {
     margin: 0;
-    font-size: 1.05em;
+    font-size: 0.95rem;
     color: var(--text);
 }
 
-.skill-info span {
-    font-size: 0.82em;
+.skill-item span {
+    font-size: 0.78rem;
     color: var(--muted);
+}
+
+/* ==========================================================================
+   6. Komponente: Projekt-Karten
+   ========================================================================== */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+    gap: 0.6rem;
+    max-width: 52rem;
+    margin: 0 auto;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: var(--surface);
+    border: solid 2px var(--border);
+    border-radius: 10px;
+    text-align: left;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+    border-color: var(--muted);
+    transform: translateY(-2px);
+}
+
+.card.flipped {
+    border-color: var(--text);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-header strong {
+    font-size: 1.1rem;
+    color: var(--text);
+}
+
+.card-header .meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.card p {
+    color: var(--text);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin: 0 0 1rem;
+}
+
+.card-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.tech {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+/* Einheitliche Höhe mit nav button */
+.card-links {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.card-links a {
+    flex: 1;
+    text-align: center;
+    padding: 0.4em 0.9em;
+    background-color: var(--border);
+    border: solid 2px var(--border-light);
+    border-radius: 5px;
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+.card-links a:hover {
+    border-color: var(--muted);
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   7. Komponente: Info / License Box
+   ========================================================================== */
+.box {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 1.1rem 1.25rem;
+    background-color: var(--surface);
+    border: solid 2px var(--border);
+    border-radius: 10px;
+}
+
+.box hr {
+    border: none;
+    border-top: solid 2px var(--border);
+    margin: 1rem 0;
+}
+
+.box .muted {
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.box p:last-child {
+    margin-bottom: 0;
 }
