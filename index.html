@@ -1,157 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>maxi436's website</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>maxi436's website</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
-    <nav>
-        <button class="navbutton selected" onclick="show('start', this)">Start</button>
-        <button class="navbutton" onclick="show('projects', this)">Projects</button>
-        <a class="right" href="https://github.com" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-            </svg>
-            <span>maxi436</span>
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li>
+        <button type="button" class="navbutton selected" onclick="show('start', this)">Start</button>
+      </li>
+      <li>
+        <button type="button" class="navbutton" onclick="show('projects', this)">Projects</button>
+      </li>
+      <li class="right">
+        <a href="https://github.com" class="right" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          maxi436
         </a>
-    </nav>
+      </li>
+    </ul>
+  </nav>
 
-    <main>
-        <!-- Start & Skills -->
-        <section class="start">
-            <h1>Hi, I'm maxi436.</h1>
-            <p class="intro">I enjoy crafting websites and programming microcontrollers using MicroPython.</p>
+  <main>
+    <!-- Section: Start -->
+    <section class="start">
+      <h1>Hi, I'm maxi436.</h1>
+      <p class="intro">I enjoy crafting websites, and programming microcontrollers using MicroPython.</p>
 
-            <ul class="skills">
-                <li class="skill-item">
-                    <img src="icons/python.svg" alt="Python">
-                    <strong>Python</strong>
-                    <span>Intermediate · 2022</span>
-                </li>
-                <li class="skill-item">
-                    <img src="icons/html.svg" alt="HTML">
-                    <strong>HTML</strong>
-                    <span>Intermediate · 2024</span>
-                </li>
-                <li class="skill-item">
-                    <img src="icons/javascript.svg" alt="JavaScript">
-                    <strong>JavaScript</strong>
-                    <span>Intermediate · 2024</span>
-                </li>
-                <li class="skill-item">
-                    <img src="icons/css.svg" alt="CSS">
-                    <strong>CSS</strong>
-                    <span>Intermediate · 2024</span>
-                </li>
-                <li class="skill-item">
-                    <img src="icons/typescript.svg" alt="TypeScript">
-                    <strong>TypeScript</strong>
-                    <span>Intermediate · 2026</span>
-                </li>
-                <li class="skill-item">
-                    <img src="icons/git.svg" alt="Git">
-                    <strong>Git</strong>
-                    <span>Intermediate · 2025</span>
-                </li>
-                <li class="skill-item">
-                    <img src="icons/sql.svg" alt="SQL">
-                    <strong>SQL</strong>
-                    <span>Beginner · 2025</span>
-                </li>
-                <li class="skill-item">
-                    <img src="icons/java.svg" alt="Java">
-                    <strong>Java</strong>
-                    <span>Beginner · 2025</span>
-                </li>
-                <li class="skill-item">
-                    <img src="icons/bash.svg" alt="Bash">
-                    <strong>Bash</strong>
-                    <span>Beginner · 2025</span>
-                </li>
-                <li class="skill-item">
-                    <img src="icons/nodejs.svg" alt="Node.js">
-                    <strong>Node.js</strong>
-                    <span>Beginner · 2026</span>
-                </li>
-            </ul>
-        </section>
+      <ul class="skills">
+        <li class="skill-item">
+          <img src="icons/python.svg" alt="Python">
+          <strong>Python</strong>
+          <span>Intermediate · 2022</span>
+        </li>
+        <li class="skill-item">
+          <img src="icons/html.svg" alt="HTML">
+          <strong>HTML</strong>
+          <span>Intermediate · 2024</span>
+        </li>
+        <li class="skill-item">
+          <img src="icons/javascript.svg" alt="JavaScript">
+          <strong>JavaScript</strong>
+          <span>Intermediate · 2024</span>
+        </li>
+        <li class="skill-item">
+          <img src="icons/css.svg" alt="CSS">
+          <strong>CSS</strong>
+          <span>Intermediate · 2024</span>
+        </li>
+        <li class="skill-item">
+          <img src="icons/typescript.svg" alt="TypeScript">
+          <strong>TypeScript</strong>
+          <span>Intermediate · 2026</span>
+        </li>
+        <li class="skill-item">
+          <img src="icons/git.svg" alt="Git">
+          <strong>Git</strong>
+          <span>Intermediate · 2025</span>
+        </li>
+        <li class="skill-item">
+          <img src="icons/sql.svg" alt="SQL">
+          <strong>SQL</strong>
+          <span>Beginner · 2025</span>
+        </li>
+        <li class="skill-item">
+          <img src="icons/java.svg" alt="Java">
+          <strong>Java</strong>
+          <span>Beginner · 2025</span>
+        </li>
+        <li class="skill-item">
+          <img src="icons/bash.svg" alt="Bash">
+          <strong>Bash</strong>
+          <span>Beginner · 2025</span>
+        </li>
+        <li class="skill-item">
+          <img src="icons/nodejs.svg" alt="Node.js">
+          <strong>Node.js</strong>
+          <span>Beginner · 2026</span>
+        </li>
+      </ul>
+    </section>
 
-        <!-- Projects -->
-        <section class="projects">
-            <div class="card">
-                <div class="card-top">
-                    <div class="card-header">
-                        <strong>Grades</strong>
-                        <span class="meta">finished</span>
-                    </div>
-                    <p>Compare your grades with your target grades. - in German</p>
-                </div>
-                <div class="card-bottom">
-                    <span class="tech">HTML · JavaScript · CSS</span>
-                    <div class="card-links">
-                        <a href="#" target="_blank" rel="noopener">Website</a>
-                        <a href="#" target="_blank" rel="noopener">GitHub</a>
-                    </div>
-                </div>
+    <!-- Section: Projects -->
+    <section class="projects">
+      <h1>Projects</h1>
+      
+      <div class="projects-grid">
+        <article class="card">
+          <div>
+            <div class="card-header">
+              <strong>Grades</strong>
+              <span class="meta">finished</span>
             </div>
-
-            <div class="card">
-                <div class="card-top">
-                    <div class="card-header">
-                        <strong>Dashboard</strong>
-                        <span class="meta">active</span>
-                    </div>
-                    <p>A simple dashboard, that fetches user data from GitHub.</p>
-                </div>
-                <div class="card-bottom">
-                    <span class="tech">HTML · JavaScript · CSS</span>
-                    <div class="card-links">
-                        <a href="#" target="_blank" rel="noopener">Website</a>
-                        <a href="#" target="_blank" rel="noopener">GitHub</a>
-                    </div>
-                </div>
+            <p>Track your academic performance and compare actual grades against your target goals. <em>(German only)</em></p>
+          </div>
+          <div class="card-bottom">
+            <span class="tech">HTML · JavaScript · CSS</span>
+            <div class="card-links">
+              <a href="#" target="_blank" rel="noopener">Website</a>
+              <a href="#" target="_blank" rel="noopener">GitHub</a>
             </div>
+          </div>
+        </article>
 
-            <div class="card">
-                <div class="card-top">
-                    <div class="card-header">
-                        <strong>Expense Tracker</strong>
-                        <span class="meta">active</span>
-                    </div>
-                    <p>A simple application to track expenses.</p>
-                </div>
-                <div class="card-bottom">
-                    <span class="tech">Python · HTML · JavaScript · chart.js · CSS</span>
-                    <div class="card-links">
-                        <a href="#" target="_blank" rel="noopener">Website</a>
-                        <a href="#" target="_blank" rel="noopener">GitHub</a>
-                    </div>
-                </div>
+        <article class="card">
+          <div>
+            <div class="card-header">
+              <strong>Dashboard</strong>
+              <span class="meta">active</span>
             </div>
-        </section>
-
-        <!-- Info / License -->
-        <section class="about">
-            <div class="box">
-                <p>The source code of this website is available on <a href="https://github.com" target="_blank" rel="noopener">github.com</a>.</p>
-                <hr>
-                <p><strong>Copyright (C) 2026 maxi436</strong></p>
-                <p>Permission is granted to use, copy, and modify this software for personal and educational purposes.</p>
-                <p>Selling this software, modified versions of it, or including it in commercial products is prohibited without prior permission from the copyright holder.</p>
-                <p class="muted">THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.</p>
+            <p>A clean, responsive dashboard that fetches and visualizes live user data via the GitHub API.</p>
+          </div>
+          <div class="card-bottom">
+            <span class="tech">HTML · JavaScript · CSS</span>
+            <div class="card-links">
+              <a href="#" target="_blank" rel="noopener">Website</a>
+              <a href="#" target="_blank" rel="noopener">GitHub</a>
             </div>
-        </section>
-    </main>
+          </div>
+        </article>
 
-    <footer>
-        <span>(C) 2026 maxi436</span>
-        <span>·</span>
-        <button onclick="show('about', null)">License</button>
-    </footer>
+        <article class="card">
+          <div>
+            <div class="card-header">
+              <strong>Expense Tracker</strong>
+              <span class="meta">active</span>
+            </div>
+            <p>A personal finance web app to log daily expenses and visualize spending habits with interactive charts.</p>
+          </div>
+          <div class="card-bottom">
+            <span class="tech">Python · HTML · JavaScript · Chart.js · CSS</span>
+            <div class="card-links">
+              <a href="#" target="_blank" rel="noopener">Website</a>
+              <a href="#" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- Section: License -->
+    <section class="license">
+      <h1>License</h1>
+      
+      <div class="box">
+        <p>The source code of this website is available on <a href="https://github.com" target="_blank" rel="noopener">github.com</a>.</p>
+        <hr>
+        <p><strong>Copyright &copy; 2026 maxi436</strong></p>
+        <p>Permission is granted to use, copy, and modify this software for personal and educational purposes. Selling this software, modified versions of it, or including it in commercial products is prohibited without prior permission from the copyright holder.</p>
+        <p class="muted">THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <span>&copy; 2026 maxi436</span>
+    <span>&middot;</span>
+    <button type="button" onclick="show('license')">License</button>
+  </footer>
+
 </body>
 </html>

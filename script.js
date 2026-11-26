@@ -1,12 +1,14 @@
-function show(section, target){
+function show(section, target) {
+    const targetSection = document.querySelector(`.${section}`);
+    if (!targetSection) return;
+
     document.querySelectorAll('section').forEach(s => s.style.display = 'none');
     document.querySelectorAll('.navbutton').forEach(b => b.classList.remove('selected'));
-    // restore CSS-controlled display (don't force 'block' which breaks flex layouts)
-    document.querySelector(`.${section}`).style.display = '';
+
+    // Stellt das CSS-gesteuerte Display wieder her (kein hartes 'block')
+    targetSection.style.display = '';
     if (target) target.classList.add('selected');
 }
-show('start', document.querySelector('.navbutton.selected'));
 
-document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('click', () => card.classList.toggle('flipped'));
-});
+const initialButton = document.querySelector('.navbutton.selected') || document.querySelector('.navbutton');
+show('start', initialButton);
