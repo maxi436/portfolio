@@ -1,14 +1,31 @@
-function show(section, target) {
-    const targetSection = document.querySelector(`.${section}`);
-    if (!targetSection) return;
+const sections = document.querySelectorAll('main > section');
+const navButtons = document.querySelectorAll('.navbutton');
 
-    document.querySelectorAll('section').forEach(s => s.style.display = 'none');
-    document.querySelectorAll('.navbutton').forEach(b => b.classList.remove('selected'));
+function show(name) {
+    const target = document.querySelector(`main > section.${name}`);
+    if (!target) return;
 
-    // Stellt das CSS-gesteuerte Display wieder her (kein hartes 'block')
-    targetSection.style.display = '';
-    if (target) target.classList.add('selected');
+    // Alle Sektionen ausblenden, nur die gewünschte anzeigen
+    sections.forEach(s => { s.hidden = s !== target; });
+
+    // Navigation aktualisieren (bei "license" ist bewusst kein Button aktiv)
+    navButtons.forEach(b => {
+        const active = b.dataset.section === name;
+        b.classList.toggle('selected', active);
+        if (active) {
+            b.setAttribute('aria-current', 'page');
+        } else {
+            b.removeAttribute('aria-current');
+        }
+    });
+
+    window.scrollTo(0, 0);
 }
 
-const initialButton = document.querySelector('.navbutton.selected') || document.querySelector('.navbutton');
-show('start', initialButton);
+// Ein einziger Listener für alle Buttons mit data-section
+document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-section]');
+    if (trigger) show(trigger.dataset.section);
+});
+
+show('start');

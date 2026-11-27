@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>maxi436's website</title>
+  <title>maxi.schroed.de</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -13,16 +13,16 @@
   <nav>
     <ul>
       <li>
-        <button type="button" class="navbutton selected" onclick="show('start', this)">Start</button>
+        <button type="button" class="navbutton selected" data-section="start" aria-current="page">Start</button>
       </li>
       <li>
-        <button type="button" class="navbutton" onclick="show('projects', this)">Projects</button>
+        <button type="button" class="navbutton" data-section="projects">Projects</button>
       </li>
       <li>
-        <button type="button" class="navbutton" onclick="show('skills-section', this)">Skills</button>
+        <button type="button" class="navbutton" data-section="skills-section">Skills</button>
       </li>
       <li class="right">
-        <a href="https://github.com" class="right" target="_blank" rel="noopener">
+        <a href="https://github.com/maxi436" class="right" target="_blank" rel="noopener">
           maxi436
         </a>
       </li>
@@ -32,93 +32,93 @@
   <main>
     <!-- Section: Start -->
     <section class="start">
-    <div class="start-status">
+      <div class="start-status">
         <span class="status-dot"></span> Aspiring Web Developer
-    </div>
+      </div>
 
-    <h1>Hi! I'm maxi436.</h1>
-    <p class="intro">
+      <h1>Hi! I'm maxi436.</h1>
+      <p class="intro">
         I enjoy crafting websites, and programming microcontrollers using MicroPython.
-    </p>
+      </p>
 
-    <div class="box start-focus">
+      <div class="box start-focus">
         <div class="focus-row">
-            <span class="muted">Focus</span>
-            <span>Web Development</span>
+          <span class="muted">Focus</span>
+          <span>Web Development</span>
         </div>
         <hr>
         <div class="focus-row">
-            <span class="muted">Main Stack</span>
-            <span>Python · HTML/CSS · JS/TS</span>
+          <span class="muted">Main Stack</span>
+          <span>Python · HTML/CSS · JS/TS</span>
         </div>
         <hr>
         <div class="focus-row">
-            <span class="muted">Location</span>
-            <span>Germany</span>
+          <span class="muted">Location</span>
+          <span>Germany</span>
         </div>
-    </div>
+      </div>
 
-    <div class="start-actions">
-        <button class="btn-primary" onclick="show('projects', document.querySelectorAll('.navbutton')[1])">
-            View Projects
+      <div class="start-actions">
+        <button type="button" class="btn-primary" data-section="projects">
+          View Projects
         </button>
-        <button class="btn-secondary" onclick="show('skills-section', document.querySelectorAll('.navbutton')[2s])">
-            Skills
+        <button type="button" class="btn-secondary" data-section="skills-section">
+          Skills
         </button>
-    </div>
-</section>
+      </div>
+    </section>
 
     <!-- Section: Skills -->
-    <section class="skills-section">
+    <section class="skills-section" hidden>
       <h1>Skills</h1>
       <ul class="skills">
         <li class="skill-item">
-          <img src="/dev-icons/python.svg" alt="Python">
+          <img src="dev-icons/python.svg" alt="Python">
           <strong>Python</strong>
           <span>Intermediate · 2022</span>
         </li>
         <li class="skill-item">
-          <img src="/dev-icons/html.svg" alt="HTML">
+          <img src="dev-icons/html.svg" alt="HTML">
           <strong>HTML</strong>
           <span>Intermediate · 2024</span>
         </li>
         <li class="skill-item">
-          <img src="/dev-icons/javascript.svg" alt="JavaScript">
+          <img src="dev-icons/javascript.svg" alt="JavaScript">
           <strong>JavaScript</strong>
           <span>Intermediate · 2024</span>
         </li>
         <li class="skill-item">
-          <img src="/dev-icons/css.svg" alt="CSS">
+          <img src="dev-icons/css.svg" alt="CSS">
           <strong>CSS</strong>
           <span>Intermediate · 2024</span>
         </li>
         <li class="skill-item">
-          <img src="/dev-icons/typescript.svg" alt="TypeScript">
+          <img src="dev-icons/typescript.svg" alt="TypeScript">
           <strong>TypeScript</strong>
           <span>Intermediate · 2026</span>
         </li>
         <li class="skill-item">
-          <img src="/dev-icons/git.svg" alt="Git">
+          <img src="dev-icons/git.svg" alt="Git">
           <strong>Git</strong>
           <span>Intermediate · 2025</span>
         </li>
         <li class="skill-item">
-          <img src="/dev-icons/sql.svg" alt="SQL">
+          <img src="dev-icons/sql.svg" alt="SQL">
           <strong>SQL</strong>
           <span>Beginner · 2025</span>
         </li>
         <li class="skill-item">
-          <img src="/dev-icons/java.svg" alt="Java">
+          <img src="dev-icons/java.svg" alt="Java">
           <strong>Java</strong>
           <span>Beginner · 2025</span>
         </li>
         <li class="skill-item">
-          <img src="/dev-icons/bash.svg" alt="Bash">
+          <img src="dev-icons/bash.svg" alt="Bash">
           <strong>Bash</strong>
           <span>Beginner · 2025</span>
         </li>
         <li class="skill-item">
-          <img src="/dev-icons/nodejs.svg" alt="Node.js">
+          <img src="dev-icons/nodejs.svg" alt="Node.js">
           <strong>Node.js</strong>
           <span>Beginner · 2026</span>
         </li>
@@ -126,15 +126,17 @@
     </section>
 
     <!-- Section: Projects -->
-    <section class="projects">
+    <section class="projects" hidden>
       <h1>Projects</h1>
-      
+
       <div class="projects-grid">
         <article class="card">
           <div>
+            <img src="project-images/dashboard.png" alt="Preview of maxi436.github.io/Dashboard" class="card-image">
+            <br>
             <div class="card-header">
               <strong>dashboard</strong>
-              <span class="meta">active</span>
+              <span class="meta">finished</span>
             </div>
             <p>A dashboard that fetches and visualizes live user data via the GitHub API.</p>
           </div>
@@ -147,8 +149,10 @@
           </div>
         </article>
 
-                <article class="card">
+        <article class="card">
           <div>
+            <img src="project-images/com-audio.de.png" alt="Preview of com-audio.de" class="card-image">
+            <br>
             <div class="card-header">
               <strong>com-audio.de</strong>
               <span class="meta">finished</span>
@@ -167,15 +171,17 @@
     </section>
 
     <!-- Section: License -->
-    <section class="license">
+    <section class="license" hidden>
       <h1>License</h1>
-      
+
       <div class="box">
         <p>The source code of this website is available under <a href="https://github.com/maxi436/maxi436.github.io" target="_blank" rel="noopener">github.com/maxi436/maxi436.github.io</a>.</p>
         <hr>
         <p><strong>Copyright (C) 2026 maxi436</strong></p>
         <p>Permission is granted to use, copy, and modify this software for personal and educational purposes. Selling this software, modified versions of it, or including it in commercial products is prohibited without prior permission from the copyright holder.</p>
         <p class="muted">THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.</p>
+        <hr>
+        <p class="muted">Third-party assets (JetBrains Mono font, technology icons in dev-icons/) are licensed under their own terms.</p>
       </div>
     </section>
   </main>
@@ -184,7 +190,7 @@
   <footer>
     <span>(C) 2026 maxi436</span>
     <span>-</span>
-    <button type="button" onclick="show('license')">License</button>
+    <button type="button" data-section="license">License</button>
   </footer>
 
 </body>

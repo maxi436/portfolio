@@ -1,8 +1,7 @@
 /* 0. Schriftart einbinden (JetBrains Mono) */
 @font-face {
     font-family: 'JetBrains Mono';
-    src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2'),
-         url('fonts/JetBrainsMono-Regular.ttf') format('truetype');
+    src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -10,8 +9,7 @@
 
 @font-face {
     font-family: 'JetBrains Mono';
-    src: url('fonts/JetBrainsMono-Medium.woff2') format('woff2'),
-         url('fonts/JetBrainsMono-Medium.ttf') format('truetype');
+    src: url('fonts/JetBrainsMono-Medium.woff2') format('woff2');
     font-weight: 500;
     font-style: normal;
     font-display: swap;
@@ -19,8 +17,7 @@
 
 @font-face {
     font-family: 'JetBrains Mono';
-    src: url('fonts/JetBrainsMono-Bold.woff2') format('woff2'),
-         url('fonts/JetBrainsMono-Bold.ttf') format('truetype');
+    src: url('fonts/JetBrainsMono-Bold.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -28,8 +25,7 @@
 
 @font-face {
     font-family: 'JetBrains Mono';
-    src: url('fonts/JetBrainsMono-Italic.woff2') format('woff2'),
-         url('fonts/JetBrainsMono-Italic.ttf') format('truetype');
+    src: url('fonts/JetBrainsMono-Italic.woff2') format('woff2');
     font-weight: 400;
     font-style: italic;
     font-display: swap;
@@ -53,6 +49,11 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+/* Sorgt dafür, dass das hidden-Attribut nie von display-Regeln überschrieben wird */
+[hidden] {
+    display: none !important;
 }
 
 html {
@@ -147,11 +148,6 @@ nav a.right:hover {
     text-decoration: none;
 }
 
-nav a.right svg {
-    width: 1rem;
-    height: 1rem;
-}
-
 /* 3. Hauptbereich & Typografie-Hierarchie */
 main {
     flex: 1;
@@ -162,12 +158,12 @@ main {
     align-items: center;
 }
 
-section {
+main > section {
     width: 100%;
     max-width: 40rem;
 }
 
-section.projects {
+main > section.projects {
     max-width: 54rem;
 }
 
@@ -194,7 +190,7 @@ section.start h1 {
     max-width: 36rem;
 }
 
-/* 4. Komponente: Neues Skill-Karten-Layout (einheitliche Größe) */
+/* 4. Komponente: Skill-Karten (einheitliche Größe) */
 .skills {
     list-style: none;
     display: grid;
@@ -232,6 +228,12 @@ section.start h1 {
     border: 1px solid var(--border);
     border-radius: 6px;
     object-fit: contain;
+}
+
+/* Dunkle Icons auf dunklem Hintergrund aufhellen */
+.skill-item img[alt="Bash"],
+.skill-item img[alt="SQL"] {
+    filter: brightness(1.8);
 }
 
 .skill-item strong {
@@ -492,4 +494,16 @@ section.start .intro {
 .btn-secondary:hover {
     background-color: var(--surface-hover);
     border-color: var(--border-hover);
+}
+
+/* 9. Projekt-Vorschaubilder */
+.card-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background-color: var(--surface-elevated);
+    display: block;
 }
