@@ -522,3 +522,6 @@ section.start .intro {
     background-color: var(--surface-elevated);
     display: block;
 }
+div.card-image {
+    background-color:var(--surface-elevated);
+}
