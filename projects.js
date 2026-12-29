@@ -24,7 +24,7 @@ function loadProjects(repos, blacklist) {
 
     const image = projectImages.includes(repo.name)
       ? `<img class="card-image" src="project-images/${repo.name}.png" alt="Preview of ${repo.name}" />`
-      : "<div class='card-image' style='background-color:#25272c;'></div>";
+      : "<div class='card-image' style='background-color:#25272c;</div>";
 
     const techStack = repo.topics.length > 0
       ? repo.topics.join(" · ")
