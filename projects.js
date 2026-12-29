@@ -1,11 +1,16 @@
-async function getRepos(username) {
+const username = "maxi436";
+async function getRepos() {
   const response = await fetch('https://api.github.com/users/' + username + '/repos');
   const json = await response.json();
   return json;
 }
+async function getReposJson() {
+  const response = await fetch('./repos.json');
+  const json = await response.json();
+  return json;
+}
 
-const projectImages = ["portfolio", "gh-profile", "comaudio26", "40c3-multistream"];
-
+const projectImages = ["portfolio", "gh-profile", "40c3-multistream"];
 function loadProjects(repos, blacklist) {
   const grid = document.querySelector(".projects-grid");
   if (!grid) return;
@@ -15,9 +20,9 @@ function loadProjects(repos, blacklist) {
   for (const repo of repos) {
     if (blacklist.includes(repo.name)) continue;
 
-    const imageSrc = projectImages.includes(repo.name)
-      ? `project-images/${repo.name}.png`
-      : "";
+    const image = projectImages.includes(repo.name)
+      ? `<img class="card-image" src="project-images/${repo.name}.png" alt="Preview of ${repo.name}" />`
+      : "<div class='card-image' style='background-color:#25272c;'></div>";
 
     const techStack = repo.topics.length > 0
       ? repo.topics.join(" · ")
@@ -30,7 +35,7 @@ function loadProjects(repos, blacklist) {
 
     const child = `
       <article class="card">
-        <img class="card-image" src="${imageSrc}" alt="Preview of ${repo.name}" />
+        ${image}
 
         <div class="card-content">
           <div class="card-header">
@@ -54,7 +59,13 @@ function loadProjects(repos, blacklist) {
   }
 }
 
-const blacklist = ["error_docs"];
-getRepos("maxi436").then(repos => {
-  loadProjects(repos, blacklist);
-});
+const blacklist = ["error_docs", "SQL-Shell"];
+try {
+  getReposJson().then(repos => {
+    loadProjects(repos, blacklist);
+  });
+} catch {
+  getRepos().then(repos => {
+    loadProjects(repos, blacklist);
+  });
+}
